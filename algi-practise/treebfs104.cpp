@@ -44,10 +44,16 @@ Treenode* dfs(TreeNode* root, int depth, int& maxDepth)
 
 int main()
 {
-    TreeNode t;
+    TreeNode* root = new TreeNode(1);
+
+    root->left = new TreeNode(2);
+    root->right = new TreeNode(3);
+    root->left->left = new TreeNode(4);
+
     int maxDepth = 0;
 
-    t = dfs(root, 1, maxDepth);
+    dfs(root, 1, maxDepth);
+
     cout << maxDepth << endl;
 
     return 0;
